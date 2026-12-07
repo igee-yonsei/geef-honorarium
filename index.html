@@ -23,6 +23,7 @@
   .sdg span:nth-child(10){background:#DD1367}.sdg span:nth-child(11){background:#FD9D24}.sdg span:nth-child(12){background:#BF8B2E}
   .sdg span:nth-child(13){background:#3F7E44}.sdg span:nth-child(14){background:#0A97D9}.sdg span:nth-child(15){background:#56C02B}
   .sdg span:nth-child(16){background:#00689D}.sdg span:nth-child(17){background:#19486A}
+  html[lang="ko"] body{word-break:keep-all}
   .wrap{max-width:720px;margin:0 auto;padding:0 22px}
   header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-top:18px;padding-bottom:18px}
   .logos{display:flex;align-items:center;gap:18px;min-height:40px}
@@ -34,7 +35,10 @@
   .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
   h1{color:var(--ink);font-size:2.1rem;line-height:1.2;margin:28px 0 10px;font-weight:700;letter-spacing:-.01em}
   .lede{font-size:1.05rem;color:var(--muted);margin:0 0 8px;max-width:62ch}
-  .event{color:var(--ink);font-weight:600;margin:0 0 34px}
+  .event{color:var(--ink);font-weight:600;margin:0 0 6px}
+  .contact-top{margin:0 0 34px;color:var(--muted)}
+  .contact-top a,.send a,footer a{font-weight:600}
+  .sub-help{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:2px}
   section.step{display:grid;grid-template-columns:44px 1fr;gap:0 14px;padding:26px 0;border-top:1px solid var(--rule)}
   section.step[hidden]{display:none}
   .num{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.95rem;margin-top:2px}
@@ -87,8 +91,8 @@
 <header>
   <div class="wrap">
     <div class="logos">
-      <img src="assets/igee-logo.png" alt="Yonsei Institute for Global Engagement & Empowerment" onerror="this.remove()">
-      <img src="assets/geef-logo.png" alt="GEEF 2027" onerror="this.remove(); document.getElementById('logoText').hidden=false">
+      <img src="igee-logo.png" alt="Yonsei Institute for Global Engagement & Empowerment" onerror="this.remove()">
+      <img src="geef-logo.png" alt="GEEF 2027" onerror="this.remove(); document.getElementById('logoText').hidden=false">
       <span id="logoText" class="fallback" hidden>Yonsei University  |  GEEF 2027</span>
     </div>
     <div class="lang" role="group" aria-label="Language">
@@ -102,6 +106,7 @@
   <h1 data-t="title"></h1>
   <p class="lede" data-t="lede"></p>
   <p class="event" id="eventLine"></p>
+  <p class="contact-top" id="topContact"></p>
 
   <section class="step" id="step1" aria-labelledby="h1s">
     <div class="num" aria-hidden="true">1</div>
@@ -116,7 +121,6 @@
     <div class="num" aria-hidden="true">2</div>
     <div>
       <h2 id="h2s" data-t="s2title"></h2>
-      <p class="hint" data-t="s2hint"></p>
       <label for="country" class="small" data-t="s2label"></label><br>
       <select id="country"><option value="" data-t="s2placeholder"></option></select>
       <p id="loadError" class="error small" hidden></p>
@@ -126,7 +130,7 @@
   <section class="step" id="step3" hidden aria-labelledby="h3s" aria-live="polite">
     <div class="num" aria-hidden="true" id="num3">3</div>
     <div>
-      <h2 id="h3s" data-t="s3title"></h2>
+      <h2 id="h3s"></h2>
       <div id="result"></div>
     </div>
   </section>
@@ -144,7 +148,6 @@
 <footer>
   <div class="wrap">
     <p data-t="foot1"></p>
-    <p data-t="foot2"></p>
     <p id="contactLine"></p>
   </div>
 </footer>
@@ -152,19 +155,18 @@
 <script>
 /* ===== Edit these values each year ===== */
 const CONFIG = {
-  event: { en: "GEEF 2027, March 11–12, 2027, Yonsei University, Seoul", ko: "GEEF 2027, 2027년 3월 11일~12일, 연세대학교" },
-  email: "[담당자 업무 메일]",
+  event: { en: "GEEF 2027, March 11–12, 2027, Yonsei University, Seoul", ko: "GEEF 2027, 2027. 3. 11.(목)~12.(금), 연세대학교" },
+  email: "rebeca_baek@yonsei.ac.kr",
   subject: "[GEEF 2027] Honorarium Documents – Your Name",
-  formDeadline: { en: "[form deadline]", ko: "[양식 마감일]" },
-  certDeadline: { en: "[certificate deadline]", ko: "[증명서 마감일]" },
-  finalDeadline: { en: "[final deadline]", ko: "[최종 기한]" },
+  formDeadline: { en: "February 12, 2027 (tentative)", ko: "2027년 2월 12일(예정)" },
+  certDeadline: { en: "May 28, 2027 (tentative)", ko: "2027년 5월 28일(예정)" },
   certYear: "2027",
   forms: {
-    treaty:   "forms/GEEF2027_Honorarium_NonResident_Treaty.xlsx",
-    noTreaty: "forms/GEEF2027_Honorarium_NonResident_NoTreaty.xlsx",
-    resident: "forms/GEEF2027_Honorarium_Resident.xlsx"
+    treaty:   "GEEF2027_Honorarium_NonResident_Treaty.xlsx",
+    noTreaty: "GEEF2027_Honorarium_NonResident_NoTreaty.xlsx",
+    resident: "GEEF2027_Honorarium_Resident.xlsx"
   },
-  countriesCsv: "data/countries.csv"
+  countriesCsv: "countries.csv"
 };
 /* Examples of how to get a Certificate of Tax Residency (Yonsei Finance & Accounting Team, Dec 2025) */
 const CERT_LINKS = {
@@ -180,44 +182,43 @@ const CERT_LINKS = {
 const T = {
   en: {
     title: "Your GEEF 2027 honorarium: what to send us",
-    lede: "Answer a few questions to see which documents we need from you. It takes about two minutes, and nothing you select here is saved or sent anywhere.",
-    s1title: "Where do you pay tax?",
-    s1hint: "Korean tax law decides by where you live, not by your nationality.",
+    lede: "Answer a few questions to find out which documents to send and how to submit them. This takes about two minutes. Your answers are not saved or sent.",
+    contactLabel: "Questions and document submission",
+    s1title: "Your residence in Korea",
+    s1hint: "To identify the documents you’ll need, we’ll ask about your address, time spent in Korea, and other ties to Korea.",
     q: ["Do you have a home address in Korea?",
         "Have you stayed in Korea for 183 days or more in the last 12 months?",
         "Do you have a job that requires you to live in Korea for 183 days or more?",
         "Do your spouse or children live with you in Korea?",
         "Do you have assets or other living ties in Korea?"],
     yes: "Yes", no: "No",
-    s2title: "Which country do you live in?",
-    s2hint: "Choose the country where you are a tax resident.",
+    s2title: "What is your country of tax residence?",
     s2label: "Country of tax residence",
     s2placeholder: "Choose a country",
     notListed: "My country is not in this list",
-    loadError: "The country list could not be loaded. Please refresh the page, or email us and we will tell you which documents to send.",
+    loadError: "We couldn’t load the country list. Please refresh the page. If the problem continues, email us at {EMAIL} and we’ll let you know which documents to send.",
     s3title: "What to send",
     s4title: "How to send",
-    s4note: "The form is password-protected. We will send you the password in a separate email. If the form does not open, please use Microsoft Excel or LibreOffice, or reply to our email and we will help.",
-    sendTo: "Email to", subject: "Subject", formBy: "Form by", certBy: "Certificate by",
-    foot1: "This page is a guide only. Yonsei University will confirm the tax treatment of your honorarium based on the documents you send.",
-    foot2: "This page does not collect any information. Please send documents only to the email address above.",
-    contact: "Questions: ",
+    s4note: "The form is password-protected. We will send you the password in a separate email. If the form does not open, please use Microsoft Excel or LibreOffice, or email us and we will help.",
+    sendTo: "Email", subject: "Email subject", subjectHelp: "Replace “Your Name” with your full name.", formBy: "Form submission deadline", certBy: "Certificate of Tax Residency – final deadline",
+    foot1: "This page is a guide only. Yonsei University will review the documents you send and confirm the tax treatment of your honorarium.",
+    contact: "Questions and document submission",
     res: {
-      resident: {cls:"", h:"You are treated as a resident of Korea for tax purposes",
-        p:"Your honorarium will be paid to a Korean bank account, with Korean income tax withheld.",
-        docs:[["Information form (Korea resident)","Personal details and your Korean bank account."],
-              ["Copy of your bankbook","Showing the bank name, account number and account holder."]],
+      resident: {cls:"", own:true, h:"Honorarium documents for residents of Korea",
+        p:"Based on your answers, please prepare the following two documents. Your honorarium will be paid to your Korean bank account after Korean income tax is withheld.",
+        docs:[["Information form (Korea resident)","Enter your personal details and the Korean bank account details we should use for your payment."],
+              ["Copy of your bankbook","It should show the bank name, account number and account holder."]],
         form:"resident", btn:"Download the form (Korea resident)"},
       treaty: {cls:"ok", h:"Your country has a tax treaty with Korea",
         p:"Your honorarium can be paid without Korean tax if we receive your Certificate of Tax Residency.",
-        docs:[["Certificate of Tax Residency for {Y}","Issued by your country's tax authority. Please apply now, as it can take several weeks or months. If your tax authority can only issue a {P} certificate at the moment, please send it and let us know."],
+        docs:[["Certificate of Tax Residency for {Y}","Issued by your country’s tax authority. Please apply now, as it can take several weeks or months. If your tax authority can only issue a {P} certificate at the moment, please send it and let us know."],
               ["Information form (tax treaty country)","Personal details for the tax exemption application, and your bank details for the transfer."],
               ["Your signature on the tax exemption application","We will prepare it for you. You only need to sign it at the forum, or by email if you join online."]],
         form:"treaty", btn:"Download the form (tax treaty country)",
-        after:"If we do not receive your certificate by the final deadline ({F}), 22% Korean withholding tax will be deducted from your honorarium."},
+        after:"Please send your certificate as soon as you receive it. If we have not received it by {C}, 22% Korean withholding tax will be deducted from your honorarium."},
       check: {cls:"warn", h:"Your country has a tax treaty with Korea, with special conditions",
         p:"We need to check whether the tax exemption applies to your honorarium. Please prepare the documents below, and we will let you know the result.",
-        docs:[["Certificate of Tax Residency for {Y}","Issued by your country's tax authority. Please apply now, as it can take several weeks or months."],
+        docs:[["Certificate of Tax Residency for {Y}","Issued by your country’s tax authority. Please apply now, as it can take several weeks or months."],
               ["Information form (tax treaty country)","Personal details and your bank details for the transfer."]],
         form:"treaty", btn:"Download the form (tax treaty country)",
         after:"If the exemption does not apply, 22% Korean withholding tax will be deducted from your honorarium. You will not need to sign the tax exemption application."},
@@ -230,55 +231,54 @@ const T = {
     certExample: "How to apply in your country: "
   },
   ko: {
-    title: "GEEF 2027 연사료, 이 서류를 보내 주세요",
-    lede: "몇 가지 질문에 답하시면 보내실 서류를 안내해 드립니다. 2분 정도 걸리며, 이 화면에서 고른 내용은 저장되거나 전송되지 않습니다.",
-    s1title: "세금은 어디에서 내시나요?",
-    s1hint: "국적이 아니라 어디에 살고 계신지로 판단합니다.",
+    title: "GEEF 2027 연사료 지급 서류 안내",
+    lede: "아래 질문에 답하시면 연사료 지급에 필요한 서류와 제출 방법을 확인하실 수 있습니다. 약 2분이 걸리며, 선택하신 답변은 저장되거나 전송되지 않습니다.",
+    contactLabel: "문의 및 서류 제출",
+    s1title: "한국 거주 여부 확인",
+    s1hint: "연사료 지급에 필요한 서류를 안내해 드리기 위해 한국 내 주소와 체류 기간 등을 여쭙습니다.",
     q: ["국내에 주소가 있으신가요?",
-        "최근 1년 동안 국내에 183일 이상 머무셨나요?",
-        "국내에 183일 이상 거주해야 하는 직업이 있으신가요?",
-        "배우자나 자녀가 국내에서 함께 살고 있나요?",
+        "최근 1년 동안 국내에 183일 이상 머무르셨나요?",
+        "183일 이상 국내에 거주해야 하는 직업을 가지고 계신가요?",
+        "국내에 생계를 같이하는 가족(배우자, 자녀 등)이 있으신가요?",
         "국내에 자산 등 생활 기반이 있으신가요?"],
-    yes: "예", no: "아니오",
-    s2title: "어느 나라에 살고 계신가요?",
-    s2hint: "세법상 거주하는 나라를 골라 주세요.",
-    s2label: "거주국",
-    s2placeholder: "나라를 고르세요",
-    notListed: "목록에 우리 나라가 없음",
-    loadError: "나라 목록을 불러오지 못했습니다. 새로 고침하시거나, 메일로 문의하시면 보내실 서류를 안내해 드립니다.",
-    s3title: "보내실 서류",
-    s4title: "보내는 방법",
-    s4note: "양식에는 암호가 걸려 있습니다. 암호는 별도 메일로 보내 드립니다. 양식이 열리지 않으면 Microsoft Excel이나 LibreOffice로 열어 보시고, 그래도 안 되면 메일로 알려 주세요.",
-    sendTo: "보낼 곳", subject: "메일 제목", formBy: "양식 마감", certBy: "증명서 마감",
-    foot1: "이 페이지는 참고용 안내입니다. 연사료의 세금 처리는 보내 주신 서류를 바탕으로 연세대학교가 확정합니다.",
-    foot2: "이 페이지는 어떤 정보도 수집하지 않습니다. 서류는 위 메일 주소로만 보내 주세요.",
-    contact: "문의: ",
+    yes: "예", no: "아니요",
+    s2title: "세법상 거주 국가는 어디인가요?",
+    s2label: "거주 국가",
+    s2placeholder: "국가 선택",
+    notListed: "목록에 해당 국가가 없음",
+    loadError: "국가 목록을 불러오지 못했습니다. 페이지를 새로고침해 주세요. 문제가 계속되면 {EMAIL}로 문의해 주세요. 필요한 서류를 안내해 드리겠습니다.",
+    s3title: "제출 서류",
+    s4title: "제출 방법",
+    s4note: "양식 파일에는 암호가 설정되어 있으며, 암호는 별도 메일로 안내해 드립니다. 파일이 열리지 않으면 Microsoft Excel 또는 LibreOffice로 열어 보시고, 그래도 열리지 않으면 메일로 알려 주세요.",
+    sendTo: "이메일", subject: "메일 제목", subjectHelp: "‘Your Name’ 대신 본인의 영문 성명을 적어 주세요.", formBy: "양식 제출 기한", certBy: "거주자증명서 최종 제출 기한",
+    foot1: "이 페이지는 참고용 안내이며, 연사료의 세금 처리는 보내 주신 서류를 검토해 연세대학교에서 최종 확인합니다.",
+    contact: "문의 및 서류 제출",
     res: {
-      resident: {cls:"", h:"세법상 국내 거주자에 해당합니다",
-        p:"연사료는 소득세를 원천징수한 뒤 국내 계좌로 지급합니다.",
-        docs:[["지급 정보 양식(국내 거주자)","인적 사항과 국내 지급 계좌를 적어 주세요."],
-              ["통장 사본","은행명, 계좌번호, 예금주가 보이게 보내 주세요."]],
-        form:"resident", btn:"양식 내려받기(국내 거주자)"},
-      treaty: {cls:"ok", h:"한국과 조세조약이 체결된 나라입니다",
-        p:"거주자증명서를 보내 주시면 한국 세금 없이 연사료를 지급할 수 있습니다.",
-        docs:[["{Y}년분 거주자증명서","거주하는 나라의 세무 당국이 발급합니다. 발급에 몇 주에서 몇 달이 걸릴 수 있으니 지금 신청해 주세요. 지금은 {P}년분만 발급된다면 그것을 보내 주시고 알려 주세요."],
-              ["정보 양식(조세조약 체결국)","비과세 신청에 필요한 인적 사항과 송금 계좌를 적어 주세요."],
-              ["비과세·면제 신청서 서명","신청서는 저희가 작성합니다. 포럼 현장에서, 온라인 참석이면 메일로 서명만 해 주시면 됩니다."]],
-        form:"treaty", btn:"양식 내려받기(조세조약 체결국)",
-        after:"최종 기한({F})까지 거주자증명서가 오지 않으면 연사료에서 한국 세금 22%를 원천징수합니다."},
-      check: {cls:"warn", h:"한국과 조세조약이 있지만 조건이 붙은 나라입니다",
-        p:"연사료에 비과세가 적용되는지 저희가 확인해야 합니다. 아래 서류를 준비해 주시면 결과를 알려 드립니다.",
-        docs:[["{Y}년분 거주자증명서","거주하는 나라의 세무 당국이 발급합니다. 발급에 오래 걸릴 수 있으니 지금 신청해 주세요."],
-              ["정보 양식(조세조약 체결국)","인적 사항과 송금 계좌를 적어 주세요."]],
-        form:"treaty", btn:"양식 내려받기(조세조약 체결국)",
-        after:"비과세가 적용되지 않으면 연사료에서 한국 세금 22%를 원천징수하며, 이 경우 신청서 서명은 필요 없습니다."},
-      none: {cls:"", h:"한국과 조세조약이 없는 나라입니다",
-        p:"연사료에서 한국 세금 22%를 원천징수합니다. 거주자증명서는 필요 없습니다.",
-        docs:[["정보 양식(조세조약 미체결국)","세금 신고에 필요한 인적 사항과 송금 계좌를 적어 주세요."]],
-        form:"noTreaty", btn:"양식 내려받기(조세조약 미체결국)",
-        after:"조세조약이 있는 나라라고 생각되시면 양식을 보내기 전에 메일로 알려 주세요."}
+      resident: {cls:"", own:true, h:"국내 거주자용 제출 서류",
+        p:"선택하신 답변에 따라 다음 두 가지 서류를 준비해 주세요. 연사료는 소득세를 원천징수한 후 국내 계좌로 지급됩니다.",
+        docs:[["연사 정보 양식(국내 거주자용)","인적 사항과 연사료를 받으실 국내 계좌 정보를 입력해 주세요."],
+              ["통장 사본","은행명, 계좌번호, 예금주가 보이도록 보내 주세요."]],
+        form:"resident", btn:"국내 거주자용 양식 내려받기"},
+      treaty: {cls:"ok", h:"한국과 조세조약을 체결한 국가입니다",
+        p:"거주자증명서를 보내 주시면 국내 세금을 원천징수하지 않고(비과세) 연사료를 지급할 수 있습니다.",
+        docs:[["{Y}년분 거주자증명서","거주 국가의 세무 당국에서 발급합니다. 발급에 몇 주에서 몇 달이 걸릴 수 있으니 미리 신청해 주세요. 지금은 {P}년분만 발급된다면 그 증명서를 보내 주시고 알려 주세요."],
+              ["연사 정보 양식(조세조약 체결국용)","비과세 신청에 필요한 인적 사항과 해외 송금 계좌 정보를 입력해 주세요."],
+              ["비과세·면제 신청서 서명","신청서는 글로벌사회공헌원에서 작성해 드립니다. 포럼 당일 현장에서(온라인 참석 시 메일로) 서명만 해 주시면 됩니다."]],
+        form:"treaty", btn:"조세조약 체결국용 양식 내려받기",
+        after:"거주자증명서는 발급받는 대로 보내 주세요. {C}까지 받지 못하면 연사료에서 22%를 원천징수한 후 지급합니다."},
+      check: {cls:"warn", h:"비과세 적용 여부를 확인해야 하는 국가입니다",
+        p:"해당 국가와의 조세조약에는 별도 조건이 있어, 비과세 적용 여부를 확인한 뒤 안내해 드리겠습니다. 우선 아래 서류를 준비해 주세요.",
+        docs:[["{Y}년분 거주자증명서","거주 국가의 세무 당국에서 발급합니다. 발급에 시간이 걸릴 수 있으니 미리 신청해 주세요."],
+              ["연사 정보 양식(조세조약 체결국용)","인적 사항과 해외 송금 계좌 정보를 입력해 주세요."]],
+        form:"treaty", btn:"조세조약 체결국용 양식 내려받기",
+        after:"비과세가 적용되지 않으면 연사료에서 22%를 원천징수한 후 지급하며, 이 경우 신청서 서명은 필요하지 않습니다."},
+      none: {cls:"", h:"한국과 조세조약을 체결하지 않은 국가입니다",
+        p:"연사료에서 22%를 원천징수한 후 지급하며, 거주자증명서는 필요하지 않습니다.",
+        docs:[["연사 정보 양식(조세조약 미체결국용)","세금 신고에 필요한 인적 사항과 해외 송금 계좌 정보를 입력해 주세요."]],
+        form:"noTreaty", btn:"조세조약 미체결국용 양식 내려받기",
+        after:"조세조약을 체결한 국가로 알고 계시다면 양식을 보내시기 전에 메일로 문의해 주세요."}
     },
-    certExample: "발급 방법 예시: "
+    certExample: "국가별 발급 안내: "
   }
 };
 
@@ -286,7 +286,9 @@ let lang = "en", countries = [], answers = [null,null,null,null,null], chosen = 
 const $ = (s) => document.querySelector(s);
 
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
-function fill(s){ return s.replaceAll("{Y}", CONFIG.certYear).replaceAll("{P}", String(+CONFIG.certYear-1)).replaceAll("{F}", CONFIG.finalDeadline[lang]); }
+function fill(s){ return s.replaceAll("{Y}", CONFIG.certYear).replaceAll("{P}", String(+CONFIG.certYear-1)).replaceAll("{C}", CONFIG.certDeadline[lang]); }
+const mail = () => `<a href="mailto:${CONFIG.email}">${CONFIG.email}</a>`;
+function showLoadError(){ const el=$("#loadError"); el.innerHTML = esc(T[lang].loadError).replace("{EMAIL}", mail()); el.hidden=false; }
 
 function parseCSV(text){
   text = text.replace(/^﻿/, "");
@@ -310,7 +312,7 @@ async function loadCountries(){
     if(!res.ok) throw new Error(res.status);
     countries = parseCSV(await res.text()).map(r=>({ko:r["국가"], en:r["영문명"], iso:r["ISO"], code:r["분류코드"]}));
     renderSelect();
-  }catch(e){ const el=$("#loadError"); el.textContent=T[lang].loadError; el.hidden=false; }
+  }catch(e){ showLoadError(); }
 }
 
 function renderQuestions(){
@@ -356,7 +358,8 @@ function update(){
   $("#num4").textContent = resident ? "3" : "4";
   if(!key) return;
   const r=t.res[key];
-  let html = `<div class="result ${r.cls}"><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p></div><ul class="docs">` +
+  $("#h3s").textContent = r.own ? r.h : t.s3title;
+  let html = `<div class="result ${r.cls}">${r.own ? "" : `<h3>${esc(r.h)}</h3>`}<p>${esc(r.p)}</p></div><ul class="docs">` +
     r.docs.map(d=>`<li><strong>${esc(fill(d[0]))}</strong><br><span class="small">${esc(fill(d[1]))}</span></li>`).join("") + `</ul>`;
   const link = CERT_LINKS[chosen];
   if((key==="treaty"||key==="check") && link)
@@ -364,9 +367,11 @@ function update(){
   html += `<a class="dl" href="${CONFIG.forms[r.form]}" download>${esc(r.btn)}</a>`;
   if(r.after) html += `<p class="small" style="margin-top:14px">${esc(fill(r.after))}</p>`;
   $("#result").innerHTML = html;
-  const rows=[[t.sendTo, CONFIG.email],[t.subject, CONFIG.subject],[t.formBy, CONFIG.formDeadline[lang]]];
-  if(key==="treaty"||key==="check") rows.push([t.certBy, CONFIG.certDeadline[lang]]);
-  $("#sendList").innerHTML = rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
+  $("#sendList").innerHTML =
+    `<dt>${esc(t.sendTo)}</dt><dd>${mail()}</dd>` +
+    `<dt>${esc(t.subject)}</dt><dd>${esc(CONFIG.subject)}<span class="sub-help">${esc(t.subjectHelp)}</span></dd>` +
+    `<dt>${esc(t.formBy)}</dt><dd>${esc(CONFIG.formDeadline[lang])}</dd>` +
+    ((key==="treaty"||key==="check") ? `<dt>${esc(t.certBy)}</dt><dd>${esc(CONFIG.certDeadline[lang])}</dd>` : "");
 }
 
 function setLang(l){
@@ -374,8 +379,9 @@ function setLang(l){
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===l));
   document.querySelectorAll("[data-t]").forEach(el=>{ const v=T[l][el.dataset.t]; if(typeof v==="string") el.textContent=v; });
   $("#eventLine").textContent = CONFIG.event[l];
-  $("#contactLine").textContent = T[l].contact + CONFIG.email;
-  if(!$("#loadError").hidden) $("#loadError").textContent=T[l].loadError;
+  $("#topContact").innerHTML = `${esc(T[l].contactLabel)}\u3000${mail()}`;
+  $("#contactLine").innerHTML = `${esc(T[l].contact)}\u3000${mail()}`;
+  if(!$("#loadError").hidden) showLoadError();
   renderQuestions(); if(countries.length) renderSelect(); update();
 }
 
