@@ -117,6 +117,7 @@
     <div>
       <h2 id="h1s" data-t="s1title"></h2>
       <p class="hint" data-t="s1hint"></p>
+      <p class="small" data-t="s1src" style="margin:-8px 0 14px"></p>
       <div id="questions"></div>
     </div>
   </section>
@@ -192,6 +193,7 @@ const T = {
     contactLabel: "Questions and document submission",
     s1title: "Your residence in Korea",
     s1hint: "To identify the documents you’ll need, we’ll ask about your address, time spent in Korea, and other ties to Korea.",
+    s1src: "These questions summarize the tax residency test under the Korean Income Tax Act (Article 1-2) and its Enforcement Decree (Article 2), as advised by Yonsei University’s Finance and Accounting Team. If you answer “Yes” to any of them, you will be guided as a tax resident of Korea.",
     q: ["Do you have a home address in Korea?",
         "Have you stayed in Korea for 183 days or more in the last 12 months?",
         "Do you have a job that requires you to live in Korea for 183 days or more?",
@@ -224,7 +226,7 @@ const T = {
         groups:[{h:"1. Send these first – by {F}", intro:"Please email the completed information form and a scanned copy of your passport photo page. If you are waiting for your Certificate of Tax Residency, you can send these two documents first.", items:[["Information form (tax treaty country)","Personal details for the tax exemption application, and your bank details for the transfer."],["Copy of your passport (photo page)","A scanned copy, so that we record your name and passport number exactly as they appear in your passport."]], dl:true},
           {h:"2. Certificate of Tax Residency – by {C}", items:[["Certificate of Tax Residency for {Y}","Issued by the tax authority of your country of tax residence. Please apply now, as it can take several weeks or months. If you already have it, send it with the form; if not, send it as soon as you receive it. If your tax authority can only issue a {P} certificate at the moment, please send it and let us know."]], cert:true,
            after:"If we have not received your certificate by {C}, 22% Korean withholding tax will be deducted from your honorarium."},
-          {h:"3. Signing the tax exemption application", items:[["Your signature on the tax exemption application","Yonsei University will prepare the tax exemption application and contact you to arrange your signature: at the forum, or by email if you join online."]]}],
+          {h:"3. Signing the tax exemption application", text:"Yonsei University will prepare the application and contact you to arrange your signature. You can sign at the forum or, if you’re joining online, by email."}],
         form:"treaty", btn:"Download the form (tax treaty country)", pay:"Payment: your honorarium is sent in US dollars by international bank transfer, usually within about one month after the forum or after we receive all your documents, whichever is later. Korean tax and bank transfer fees may apply."},
       check: {cls:"warn", h:"Your country has a tax treaty with Korea, with special conditions",
         p:"We need to check whether the tax exemption applies to your honorarium. Please prepare the documents below, and we will let you know the result.",
@@ -252,6 +254,7 @@ const T = {
     contactLabel: "문의 및 서류 제출",
     s1title: "한국 거주 여부 확인",
     s1hint: "연사료 지급에 필요한 서류를 안내해 드리기 위해 한국 내 주소와 체류 기간 등을 여쭙습니다.",
+    s1src: "아래 질문은 소득세법상 거주자 판정 기준(소득세법 제1조의2, 같은 법 시행령 제2조)을 연세대학교 재무·회계팀 안내에 따라 정리한 것입니다. 하나라도 ‘예’이면 국내 거주자로 안내됩니다.",
     q: ["국내에 주소가 있으신가요?",
         "최근 1년 동안 국내에 183일 이상 머무르셨나요?",
         "183일 이상 국내에 거주해야 하는 직업을 가지고 계신가요?",
@@ -284,7 +287,7 @@ const T = {
         groups:[{h:"1. 먼저 보내실 서류 – {F}까지", intro:"작성한 연사 정보 양식과 여권 사진면 사본을 함께 메일로 보내 주세요. 거주자증명서 발급을 기다리는 중이시라면 이 두 가지를 먼저 보내셔도 됩니다.", items:[["연사 정보 양식(조세조약 체결국용)","비과세 신청에 필요한 인적 사항과 해외 송금 계좌 정보를 입력해 주세요."],["여권 사본(사진면)","성명과 여권번호를 여권과 똑같이 적기 위해 필요합니다. 스캔본이나 선명한 사진으로 보내 주세요."]], dl:true},
           {h:"2. 거주자증명서 – {C}까지", items:[["{Y}년분 거주자증명서","세법상 거주 국가의 세무 당국에서 발급합니다. 발급에 몇 주에서 몇 달이 걸릴 수 있으니 미리 신청해 주세요. 이미 받으셨다면 양식과 함께, 아직이라면 받는 대로 보내 주세요. 지금은 {P}년분만 발급된다면 그 증명서를 보내 주시고 알려 주세요."]], cert:true,
            after:"{C}까지 거주자증명서를 받지 못하면 연사료에서 22%를 원천징수한 후 지급합니다."},
-          {h:"3. 비과세·면제 신청서 서명", items:[["비과세·면제 신청서 서명","신청서는 연세대학교(글로벌사회공헌원)에서 작성한 뒤 서명을 요청드립니다. 포럼 당일 현장에서(온라인 참석 시 메일로) 서명만 해 주시면 됩니다."]]}],
+          {h:"3. 비과세·면제 신청서 서명", text:"신청서는 연세대학교(글로벌사회공헌원)에서 작성한 뒤 서명을 요청드립니다. 포럼 당일 현장에서, 온라인으로 참여하시면 메일로 서명하실 수 있습니다."}],
         form:"treaty", btn:"조세조약 체결국용 양식 내려받기", pay:"지급: 미화(USD)로 해외 송금하며, 포럼이 끝난 날과 서류를 모두 받은 날 중 늦은 날부터 약 한 달 이내에 받으실 수 있습니다. 세금과 송금 수수료가 적용될 수 있습니다."},
       check: {cls:"warn", h:"비과세 적용 여부를 확인해야 하는 국가입니다",
         p:"해당 국가와의 조세조약에는 별도 조건이 있어, 비과세 적용 여부를 확인한 뒤 안내해 드리겠습니다. 우선 아래 서류를 준비해 주세요.",
@@ -397,7 +400,8 @@ function update(){
   let html = `<div class="result ${r.cls}">${r.own ? "" : `<h3>${esc(r.h)}</h3>`}<p>${esc(r.p)}</p></div>`;
   if(r.groups){
     html += r.groups.map(g => `<div class="grp"><h4>${esc(fill(g.h))}</h4>` +
-      (g.intro ? `<p class="small intro">${esc(fill(g.intro))}</p>` : "") + items(g.items) +
+      (g.intro ? `<p class="small intro">${esc(fill(g.intro))}</p>` : "") + (g.items ? items(g.items) : "") +
+      (g.text ? `<p class="small" style="margin:4px 0 0">${esc(fill(g.text))}</p>` : "") +
       (g.cert ? certLink : "") + (g.dl ? dl : "") +
       (g.after ? `<p class="small" style="margin-top:10px">${esc(fill(g.after))}</p>` : "") + `</div>`).join("");
   } else {
