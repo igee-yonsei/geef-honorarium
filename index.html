@@ -157,7 +157,7 @@
 const CONFIG = {
   event: { en: "GEEF 2027, March 11–12, 2027, Yonsei University, Seoul", ko: "GEEF 2027, 2027. 3. 11.(목)~12.(금), 연세대학교" },
   email: "rebeca_baek@yonsei.ac.kr",
-  subject: "[GEEF 2027] Honorarium Documents – Your Name",
+  subject: "[GEEF 2027] Honorarium Documents – Your Full Name",
   formDeadline: { en: "February 12, 2027 (tentative)", ko: "2027년 2월 12일(예정)" },
   certDeadline: { en: "May 28, 2027 (tentative)", ko: "2027년 5월 28일(예정)" },
   certYear: "2027",
@@ -200,7 +200,7 @@ const T = {
     s3title: "What to send",
     s4title: "How to send",
     s4note: "The form is password-protected. We will send you the password in a separate email. If the form does not open, please use Microsoft Excel or LibreOffice, or email us and we will help.",
-    sendTo: "Email", subject: "Email subject", subjectHelp: "Replace “Your Name” with your full name.", formBy: "Form submission deadline", certBy: "Certificate of Tax Residency – final deadline",
+    sendTo: "Email", subject: "Email subject", subjectHelp: "Replace “Your Full Name” with your full name.", formBy: "Form submission deadline", certBy: "Certificate of Tax Residency – final deadline",
     foot1: "This page is a guide only. Yonsei University will review the documents you send and confirm the tax treatment of your honorarium.",
     contact: "Questions and document submission",
     res: {
@@ -250,7 +250,7 @@ const T = {
     s3title: "제출 서류",
     s4title: "제출 방법",
     s4note: "양식 파일에는 암호가 설정되어 있으며, 암호는 별도 메일로 안내해 드립니다. 파일이 열리지 않으면 Microsoft Excel 또는 LibreOffice로 열어 보시고, 그래도 열리지 않으면 메일로 알려 주세요.",
-    sendTo: "이메일", subject: "메일 제목", subjectHelp: "‘Your Name’ 대신 본인의 영문 성명을 적어 주세요.", formBy: "양식 제출 기한", certBy: "거주자증명서 최종 제출 기한",
+    sendTo: "이메일", subject: "메일 제목", subjectHelp: "‘Your Full Name’ 자리에 본인의 영문 성명을 적어 주세요.", formBy: "양식 제출 기한", certBy: "거주자증명서 최종 제출 기한",
     foot1: "이 페이지는 참고용 안내이며, 연사료의 세금 처리는 보내 주신 서류를 검토해 연세대학교에서 최종 확인합니다.",
     contact: "문의 및 서류 제출",
     res: {
@@ -379,8 +379,8 @@ function setLang(l){
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===l));
   document.querySelectorAll("[data-t]").forEach(el=>{ const v=T[l][el.dataset.t]; if(typeof v==="string") el.textContent=v; });
   $("#eventLine").textContent = CONFIG.event[l];
-  $("#topContact").innerHTML = `${esc(T[l].contactLabel)}\u3000${mail()}`;
-  $("#contactLine").innerHTML = `${esc(T[l].contact)}\u3000${mail()}`;
+  $("#topContact").innerHTML = `${esc(T[l].contactLabel)}　${mail()}`;
+  $("#contactLine").innerHTML = `${esc(T[l].contact)}　${mail()}`;
   if(!$("#loadError").hidden) showLoadError();
   renderQuestions(); if(countries.length) renderSelect(); update();
 }
