@@ -121,6 +121,7 @@
     <div class="num" aria-hidden="true">2</div>
     <div>
       <h2 id="h2s" data-t="s2title"></h2>
+      <p class="hint" data-t="s2hint"></p>
       <label for="country" class="small" data-t="s2label"></label><br>
       <select id="country"><option value="" data-t="s2placeholder"></option></select>
       <p id="loadError" class="error small" hidden></p>
@@ -189,10 +190,12 @@ const T = {
     q: ["Do you have a home address in Korea?",
         "Have you stayed in Korea for 183 days or more in the last 12 months?",
         "Do you have a job that requires you to live in Korea for 183 days or more?",
-        "Do your spouse or children live with you in Korea?",
+        "Do you have family members (such as a spouse or children) who share your household in Korea?",
         "Do you have assets or other living ties in Korea?"],
+    qHint: ["This means the home where you actually live. A registered address in Korea alone may not count.", null, null, "This means family who actually live with you in Korea and share living expenses. It depends on where your family actually lives, not only on the relationship. If you are not sure, please email us.", null],
     yes: "Yes", no: "No",
     s2title: "What is your country of tax residence?",
+    s2hint: "This is usually the country where you live and pay income tax, which may differ from your nationality. Your Certificate of Tax Residency must be issued by this country. If you are a tax resident of more than one country or are not sure, please email us.",
     s2label: "Country of tax residence",
     s2placeholder: "Choose a country",
     notListed: "My country is not in this list",
@@ -208,7 +211,8 @@ const T = {
         p:"Based on your answers, please prepare the following two documents. Your honorarium will be paid to your Korean bank account after Korean income tax is withheld.",
         docs:[["Information form (Korea resident)","Enter your personal details and the Korean bank account details we should use for your payment."],
               ["Copy of your bankbook","It should show the bank name, account number and account holder."]],
-        form:"resident", btn:"Download the form (Korea resident)"},
+        form:"resident", btn:"Download the form (Korea resident)",
+        after:"If you live outside Korea but answered “Yes” to a question above (for example, because you own a home in Korea), please email us before sending any documents."},
       treaty: {cls:"ok", h:"Your country has a tax treaty with Korea",
         p:"Your honorarium can be paid without Korean tax if we receive your Certificate of Tax Residency.",
         docs:[["Certificate of Tax Residency for {Y}","Issued by your country’s tax authority. Please apply now, as it can take several weeks or months. If your tax authority can only issue a {P} certificate at the moment, please send it and let us know."],
@@ -241,8 +245,10 @@ const T = {
         "183일 이상 국내에 거주해야 하는 직업을 가지고 계신가요?",
         "국내에 생계를 같이하는 가족(배우자, 자녀 등)이 있으신가요?",
         "국내에 자산 등 생활 기반이 있으신가요?"],
+    qHint: ["실제로 생활하는 집을 말합니다. 주민등록상 주소만 남아 있는 경우는 해당하지 않을 수 있습니다.", null, null, "한국에서 실제로 함께 살며 생활비를 같이 쓰는 가족을 말합니다. 가족관계만이 아니라 실제로 어디에서 생활하는지로 판단하며, 판단이 어려우시면 메일로 문의해 주세요.", null],
     yes: "예", no: "아니요",
     s2title: "세법상 거주 국가는 어디인가요?",
+    s2hint: "보통 생활 근거지가 있고 소득세를 내는 국가로, 국적과 다를 수 있습니다. 거주자증명서도 이 국가의 세무 당국에서 발급받으셔야 합니다. 두 나라 이상에서 거주자로 과세되거나 잘 모르시면 메일로 문의해 주세요.",
     s2label: "거주 국가",
     s2placeholder: "국가 선택",
     notListed: "목록에 해당 국가가 없음",
@@ -258,7 +264,8 @@ const T = {
         p:"선택하신 답변에 따라 다음 두 가지 서류를 준비해 주세요. 연사료는 소득세를 원천징수한 후 국내 계좌로 지급됩니다.",
         docs:[["연사 정보 양식(국내 거주자용)","인적 사항과 연사료를 받으실 국내 계좌 정보를 입력해 주세요."],
               ["통장 사본","은행명, 계좌번호, 예금주가 보이도록 보내 주세요."]],
-        form:"resident", btn:"국내 거주자용 양식 내려받기"},
+        form:"resident", btn:"국내 거주자용 양식 내려받기",
+        after:"해외에 거주하시는데 위 질문 중 하나에 ‘예’를 고르셨다면(예: 국내에 집을 보유한 경우) 서류를 보내시기 전에 메일로 문의해 주세요."},
       treaty: {cls:"ok", h:"한국과 조세조약을 체결한 국가입니다",
         p:"거주자증명서를 보내 주시면 국내 세금을 원천징수하지 않고(비과세) 연사료를 지급할 수 있습니다.",
         docs:[["{Y}년분 거주자증명서","거주 국가의 세무 당국에서 발급합니다. 발급에 몇 주에서 몇 달이 걸릴 수 있으니 미리 신청해 주세요. 지금은 {P}년분만 발급된다면 그 증명서를 보내 주시고 알려 주세요."],
@@ -319,7 +326,7 @@ function renderQuestions(){
   const t=T[lang];
   $("#questions").innerHTML = t.q.map((q,i)=>`
     <div class="q" role="radiogroup" aria-label="${esc(q)}">
-      <p>${esc(q)}</p>
+      <p>${esc(q)}${t.qHint && t.qHint[i] ? `<span class="sub-help">${esc(t.qHint[i])}</span>` : ""}</p>
       <div class="yn">
         <label><input type="radio" name="q${i}" value="yes" ${answers[i]==="yes"?"checked":""}><span>${t.yes}</span></label>
         <label><input type="radio" name="q${i}" value="no" ${answers[i]==="no"?"checked":""}><span>${t.no}</span></label>
