@@ -67,6 +67,7 @@
   .grp{margin-top:22px}
   .grp h4{margin:0 0 4px;color:var(--ink);font-size:1.02rem}
   .grp .intro{margin:0 0 4px}
+  .pw{margin:10px 0 0;padding:9px 12px;background:var(--tint);border-left:4px solid var(--ink);border-radius:0 6px 6px 0;font-size:.92rem;color:var(--ink)}
   strong.tax{color:var(--warn);background:#FDECEF;padding:0 3px;border-radius:3px;font-weight:700}
   .dl{display:inline-block;margin-top:8px;background:var(--ink);color:#fff;text-decoration:none;padding:9px 16px;border-radius:6px;font-weight:600;font-size:.95rem}
   .dl:hover{background:#0F2340}
@@ -244,7 +245,8 @@ const T = {
       ask: {cls:"", ask:true, h:"Can’t find your country?",
         p:"Please email {EMAIL} with your country of tax residence. We’ll confirm which form you need."}
     },
-    pwNote: "The form is password-protected. We’ll send you the password in a separate email.",
+    pwNote: "The form is password-protected. The password is sent in a separate email right after our guide email.",
+    pwSpam: "If you can’t find it, please check your spam folder first.",
     certExample: "How to apply in your country: ",
     certFind: "To find out how to apply, search your tax authority’s website for “certificate of tax residence” or contact your tax authority.",
     certFee: "Some tax authorities charge a fee."
@@ -305,7 +307,8 @@ const T = {
       ask: {cls:"", ask:true, h:"목록에서 국가를 찾을 수 없으신가요?",
         p:"세법상 거주 국가를 {EMAIL}로 알려 주세요. 확인 후 필요한 양식을 안내해 드리겠습니다."}
     },
-    pwNote: "양식에는 암호가 설정되어 있으며, 암호는 별도 이메일로 보내 드립니다.",
+    pwNote: "양식에는 암호가 설정되어 있으며, 암호는 안내 메일 직후 별도 이메일로 보내 드립니다.",
+    pwSpam: "암호 메일이 보이지 않으면 스팸함을 먼저 확인해 주세요.",
     certExample: "국가별 발급 안내: ",
     certFind: "거주 국가 세무 당국 누리집에서 ‘certificate of tax residence(거주자증명서)’를 찾아보시거나 세무 당국에 문의해 주세요.",
     certFee: "발급 수수료가 있는 나라도 있습니다."
@@ -396,7 +399,7 @@ function update(){
     return;
   }
   const items = list => `<ul class="docs">` + list.map(d=>`<li><strong>${esc(fill(d[0]))}</strong><br><span class="small">${esc(fill(d[1]))}</span></li>`).join("") + `</ul>`;
-  const dl = `<a class="dl" href="${CONFIG.forms[r.form]}" download>${esc(r.btn)}</a><p class="small" style="margin:6px 0 0">${esc(t.pwNote)}</p>`;
+  const dl = `<a class="dl" href="${CONFIG.forms[r.form]}" download>${esc(r.btn)}</a><p class="pw"><strong>${esc(t.pwNote)}</strong> ${esc(t.pwSpam)}</p>`;
   const link = CERT_LINKS[chosen];
   const certLink = `<p class="small">${link ? `${esc(t.certExample)}<a href="${link[1]}" target="_blank" rel="noopener">${esc(link[0])}</a>. ` : esc(t.certFind) + " "}${esc(t.certFee)}</p>`;
   let html = `<div class="result ${r.cls}">${r.own ? "" : `<h3>${esc(r.h)}</h3>`}<p>${em(esc(r.p))}</p></div>`;
