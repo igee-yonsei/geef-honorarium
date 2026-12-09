@@ -346,7 +346,7 @@ async function loadCountries(){
     const res = await fetch(CONFIG.countriesCsv, {cache:"no-cache"});
     if(!res.ok) throw new Error(res.status);
     const rows = parseCSV(await res.text());
-    countries = rows.map(r=>({ko:r["국가"], en:r["영문명"], iso:r["ISO"], code:r["분류코드"]}));
+    countries = rows.map(r=>({ko:(r["국가"]||"").trim(), en:(r["영문명"]||"").trim(), iso:(r["ISO"]||"").trim().toUpperCase(), code:(r["분류코드"]||"").trim().toUpperCase()}));
     // Latest 확인일 in the list (YYYY-MM-DD), shown under the country menu
     asOfDate = rows.map(r=>(r["확인일"]||"").trim()).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop() || "";
     renderSelect(); renderAsOf();
@@ -390,9 +390,12 @@ function resultKey(){
   if(chosen==="__none") return "ask";
   const c=countries.find(x=>x.iso===chosen);
   if(!c) return null;
+  // Only known codes get a tax result. A typo or blank code sends the speaker to the "contact us" screen,
+  // so a mistake in countries.csv never shows a tax-free result by accident.
   if(c.code==="N") return "none";
   if(c.code==="B"||c.code==="X") return "check";
-  return "treaty";
+  if(c.code==="A"||c.code==="A2"||c.code==="C") return "treaty";
+  return "ask";
 }
 
 function update(){
