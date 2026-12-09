@@ -130,6 +130,7 @@
       <label for="country" class="small" data-t="s2label"></label><br>
       <select id="country"><option value="" data-t="s2placeholder"></option></select>
       <p id="loadError" class="error small" hidden></p>
+      <p id="asOf" class="small" hidden style="margin:8px 0 0"></p>
     </div>
   </section>
 
@@ -199,13 +200,14 @@ const T = {
         "Do you have a job that requires you to live in Korea for 183 days or more?",
         "Do you have family members (such as a spouse or children) who share your household in Korea?",
         "Do you have assets or other living ties in Korea?"],
-    qHint: ["Please answer based on where you actually live now.", null, null, "This means family who actually live with you in Korea and share living expenses. It depends on where your family actually lives, not only on the relationship. If you are not sure, please email us.", null],
+    qHint: ["Please answer based on where you actually live now.", null, null, "This means family who actually live with you in Korea and share living expenses. It depends on where your family actually lives, not only on the relationship.", null],
     yes: "Yes", no: "No",
     s2title: "What is your country of tax residence?",
-    s2hint: "This is usually the country where you live and pay income tax, which may differ from your nationality. If you are a tax resident of more than one country or are unsure which country to select, please email us.",
+    s2hint: "This is usually the country where you live and pay income tax, which may differ from your nationality.",
     s2label: "Country of tax residence",
     s2placeholder: "Choose a country",
     notListed: "My country is not in this list",
+    asOf: "Tax treaty list last checked: {D}, based on the treaty texts published by Korea’s National Tax Service.",
     loadError: "We couldn’t load the country list. Please refresh the page. If the problem continues, email us at {EMAIL} and we’ll let you know which documents to send.",
     s3title: "What to send",
     s4title: "How to send",
@@ -224,14 +226,14 @@ const T = {
       treaty: {cls:"ok", h:"Your country has a tax treaty with Korea",
         p:"Your honorarium may be paid without Korean tax if we receive your Certificate of Tax Residency.",
         groups:[{h:"1. Send these first – by {F}", intro:"Please email the completed information form and a scanned copy of your passport photo page. If you are waiting for your Certificate of Tax Residency, you can send these two documents first.", items:[["Information form (tax treaty country)","Personal details for the tax exemption application, and your bank details for the transfer."],["Copy of your passport (photo page)","A scanned copy, so that we record your name and passport number exactly as they appear in your passport."]], dl:true},
-          {h:"2. Certificate of Tax Residency – by {C}", items:[["Certificate of Tax Residency for {Y}","Issued by the tax authority of your country of tax residence. Please apply now, as it can take several weeks or months. If you already have it, send it with the form; if not, send it as soon as you receive it. If your tax authority can only issue a {P} certificate at the moment, please send it and let us know."]], cert:true,
+          {h:"2. Certificate of Tax Residency – by {C}", items:[["Certificate of Tax Residency for {Y}","Issued by the tax authority of your country of tax residence. Please apply now, as it can take several weeks or months. If you already have it, send it with the form; if not, send it as soon as you receive it. If your tax authority can only issue a {P} certificate at the moment, please send it and let us know. Since January 2026, a Certificate of Tax Residency is required for the tax treaty exemption, so speakers who were paid without one in earlier years will also need to send it."]], cert:true,
            after:"If we have not received your certificate by {C}, **22% Korean withholding tax** will be deducted from your honorarium. This is Korean income tax (20%) and local income tax (2%) that Korean tax law requires us to withhold from payments to non-residents. It is not a fee charged by Yonsei University."},
           {h:"3. Signing the tax exemption application", text:"Yonsei University will prepare the application and contact you to arrange your signature."}],
         form:"treaty", btn:"Download the form (tax treaty country)", pay:"Payment: your honorarium is sent in US dollars by international bank transfer, usually within about one month after the forum or after we receive all your documents, whichever is later. If we receive your certificate in time, no Korean tax is withheld; bank transfer fees may be deducted."},
       check: {cls:"warn", h:"Your country has a tax treaty with Korea, with special conditions",
         p:"We need to check whether the tax exemption applies to your honorarium. Please prepare the documents below, and we will let you know the result.",
         groups:[{h:"1. Send these first – by {F}", intro:"Please email the completed information form and a scanned copy of your passport photo page. If you are waiting for your Certificate of Tax Residency, you can send these two documents first.", items:[["Information form (tax treaty country)","Personal details for the tax exemption application, and your bank details for the transfer."],["Copy of your passport (photo page)","A scanned copy, so that we record your name and passport number exactly as they appear in your passport."]], dl:true},
-          {h:"2. Certificate of Tax Residency – by {C}", items:[["Certificate of Tax Residency for {Y}","Issued by the tax authority of your country of tax residence. Please apply now, as it can take several weeks or months. If you already have it, send it with the form; if not, send it as soon as you receive it. If your tax authority can only issue a {P} certificate at the moment, please send it and let us know."]], cert:true,
+          {h:"2. Certificate of Tax Residency – by {C}", items:[["Certificate of Tax Residency for {Y}","Issued by the tax authority of your country of tax residence. Please apply now, as it can take several weeks or months. If you already have it, send it with the form; if not, send it as soon as you receive it. If your tax authority can only issue a {P} certificate at the moment, please send it and let us know. Since January 2026, a Certificate of Tax Residency is required for the tax treaty exemption, so speakers who were paid without one in earlier years will also need to send it."]], cert:true,
            after:"If the exemption does not apply, **22% Korean withholding tax** will be deducted from your honorarium. This is Korean income tax (20%) and local income tax (2%) that Korean tax law requires us to withhold from payments to non-residents. It is not a fee charged by Yonsei University. You will not need to sign the tax exemption application."}],
         form:"treaty", btn:"Download the form (tax treaty country)", pay:"Payment: your honorarium is sent in US dollars by international bank transfer, usually within about one month after the forum or after we receive all your documents, whichever is later. If the exemption applies, no Korean tax is withheld; bank transfer fees may be deducted."},
       none: {cls:"", h:"Your country does not have a tax treaty with Korea",
@@ -261,18 +263,19 @@ const T = {
         "183일 이상 국내에 거주해야 하는 직업을 가지고 계신가요?",
         "국내에 생계를 같이하는 가족(배우자, 자녀 등)이 있으신가요?",
         "국내에 자산 등 생활 기반이 있으신가요?"],
-    qHint: ["현재 실제로 거주하는 곳을 기준으로 답해 주세요.", null, null, "한국에서 실제로 함께 살며 생활비를 같이 쓰는 가족을 말합니다. 가족관계만이 아니라 실제로 어디에서 생활하는지로 판단하며, 판단이 어려우시면 메일로 문의해 주세요.", null],
+    qHint: ["현재 실제로 거주하는 곳을 기준으로 답해 주세요.", null, null, "한국에서 실제로 함께 살며 생활비를 같이 쓰는 가족을 말합니다. 가족관계만이 아니라 실제로 어디에서 생활하는지로 판단합니다.", null],
     yes: "예", no: "아니요",
     s2title: "세법상 거주 국가는 어디인가요?",
-    s2hint: "보통 생활 근거지가 있고 소득세를 내는 국가로, 국적과 다를 수 있습니다. 두 나라 이상에서 거주자로 과세되거나 어느 국가를 골라야 할지 확실하지 않으시면 메일로 문의해 주세요.",
+    s2hint: "보통 생활 근거지가 있고 소득세를 내는 국가로, 국적과 다를 수 있습니다.",
     s2label: "거주 국가",
     s2placeholder: "국가 선택",
     notListed: "목록에 해당 국가가 없음",
+    asOf: "조세조약 국가 목록 확인일: {D}(국세법령정보시스템에 게시된 조약 본문 기준)",
     loadError: "국가 목록을 불러오지 못했습니다. 페이지를 새로고침해 주세요. 문제가 계속되면 {EMAIL}로 문의해 주세요. 필요한 서류를 안내해 드리겠습니다.",
     s3title: "제출 서류",
     s4title: "제출 방법",
     s4note: "작성한 양식을 저장해 보내실 때 암호를 해제하지 말고 그대로 유지해 주세요. 파일이 열리지 않으면 Microsoft Excel 또는 LibreOffice로 열어 보시고(Mac Numbers·구글 시트에서는 열리지 않을 수 있음), 그래도 열리지 않으면 메일로 알려 주세요.",
-    sendTo: "이메일", subject: "메일 제목", subjectHelp: "‘Your Full Name’ 자리에 본인의 영문 성명을 적어 주세요.", formBy: "양식 제출 기한", certBy: "거주자증명서 최종 제출 기한",
+    sendTo: "이메일", subject: "메일 제목", subjectHelp: "‘Your Full Name’ 자리에 본인 성명을 적어 주세요.", formBy: "양식 제출 기한", certBy: "거주자증명서 최종 제출 기한",
     foot1: "이 페이지는 참고용 안내이며, 연사료의 세금 처리는 보내 주신 서류를 검토해 연세대학교에서 최종 확인합니다.",
     contact: "문의 및 서류 제출",
     operator: "이 페이지는 GEEF를 주최하는 연세대학교 글로벌사회공헌원(IGEE)이 운영합니다.",
@@ -286,14 +289,14 @@ const T = {
       treaty: {cls:"ok", h:"한국과 조세조약을 체결한 국가입니다",
         p:"거주자증명서를 보내 주시면 국내 세금을 원천징수하지 않고(비과세) 연사료를 지급할 수 있습니다.",
         groups:[{h:"1. 먼저 보내실 서류 – {F}까지", intro:"작성한 연사 정보 양식과 여권 사진면 사본을 함께 메일로 보내 주세요. 거주자증명서 발급을 기다리는 중이시라면 이 두 가지를 먼저 보내셔도 됩니다.", items:[["연사 정보 양식(조세조약 체결국용)","비과세 신청에 필요한 인적 사항과 해외 송금 계좌 정보를 입력해 주세요."],["여권 사본(사진면)","성명과 여권번호를 여권과 똑같이 적기 위해 필요합니다. 스캔본이나 선명한 사진으로 보내 주세요."]], dl:true},
-          {h:"2. 거주자증명서 – {C}까지", items:[["{Y}년분 거주자증명서","세법상 거주 국가의 세무 당국에서 발급합니다. 발급에 몇 주에서 몇 달이 걸릴 수 있으니 미리 신청해 주세요. 이미 받으셨다면 양식과 함께, 아직이라면 받는 대로 보내 주세요. 지금은 {P}년분만 발급된다면 그 증명서를 보내 주시고 알려 주세요."]], cert:true,
+          {h:"2. 거주자증명서 – {C}까지", items:[["{Y}년분 거주자증명서","세법상 거주 국가의 세무 당국에서 발급합니다. 발급에 몇 주에서 몇 달이 걸릴 수 있으니 미리 신청해 주세요. 이미 받으셨다면 양식과 함께, 아직이라면 받는 대로 보내 주세요. 지금은 {P}년분만 발급된다면 그 증명서를 보내 주시고 알려 주세요. 2026년 1월부터 조세조약에 따른 비과세를 받으려면 거주자증명서가 꼭 필요합니다. 이전에 증명서 없이 연사료를 받으셨던 분도 보내 주셔야 합니다."]], cert:true,
            after:"{C}까지 거주자증명서를 받지 못하면 연사료에서 **22%를 원천징수**한 후 지급합니다. 22%는 한국 세법에 따라 비거주자에게 지급하는 금액에서 원천징수해야 하는 소득세(20%)와 지방소득세(2%)이며, 연세대학교가 받는 수수료가 아닙니다."},
           {h:"3. 비과세·면제 신청서 서명", text:"신청서는 연세대학교(글로벌사회공헌원)에서 작성한 뒤 서명을 요청드립니다."}],
         form:"treaty", btn:"조세조약 체결국용 양식 내려받기", pay:"지급: 미화(USD)로 해외 송금하며, 포럼이 끝난 날과 서류를 모두 받은 날 중 늦은 날부터 약 한 달 이내에 받으실 수 있습니다. 거주자증명서를 기한 안에 보내 주시면 세금은 원천징수하지 않으며, 은행 송금 수수료는 차감될 수 있습니다."},
       check: {cls:"warn", h:"비과세 적용 여부를 확인해야 하는 국가입니다",
         p:"해당 국가와의 조세조약에는 별도 조건이 있어, 비과세 적용 여부를 확인한 뒤 안내해 드리겠습니다. 우선 아래 서류를 준비해 주세요.",
         groups:[{h:"1. 먼저 보내실 서류 – {F}까지", intro:"작성한 연사 정보 양식과 여권 사진면 사본을 함께 메일로 보내 주세요. 거주자증명서 발급을 기다리는 중이시라면 이 두 가지를 먼저 보내셔도 됩니다.", items:[["연사 정보 양식(조세조약 체결국용)","비과세 신청에 필요한 인적 사항과 해외 송금 계좌 정보를 입력해 주세요."],["여권 사본(사진면)","성명과 여권번호를 여권과 똑같이 적기 위해 필요합니다. 스캔본이나 선명한 사진으로 보내 주세요."]], dl:true},
-          {h:"2. 거주자증명서 – {C}까지", items:[["{Y}년분 거주자증명서","세법상 거주 국가의 세무 당국에서 발급합니다. 발급에 몇 주에서 몇 달이 걸릴 수 있으니 미리 신청해 주세요. 이미 받으셨다면 양식과 함께, 아직이라면 받는 대로 보내 주세요. 지금은 {P}년분만 발급된다면 그 증명서를 보내 주시고 알려 주세요."]], cert:true,
+          {h:"2. 거주자증명서 – {C}까지", items:[["{Y}년분 거주자증명서","세법상 거주 국가의 세무 당국에서 발급합니다. 발급에 몇 주에서 몇 달이 걸릴 수 있으니 미리 신청해 주세요. 이미 받으셨다면 양식과 함께, 아직이라면 받는 대로 보내 주세요. 지금은 {P}년분만 발급된다면 그 증명서를 보내 주시고 알려 주세요. 2026년 1월부터 조세조약에 따른 비과세를 받으려면 거주자증명서가 꼭 필요합니다. 이전에 증명서 없이 연사료를 받으셨던 분도 보내 주셔야 합니다."]], cert:true,
            after:"비과세가 적용되지 않으면 연사료에서 **22%를 원천징수**한 후 지급하며, 이 경우 신청서 서명은 필요하지 않습니다. 22%는 한국 세법에 따라 비거주자에게 지급하는 금액에서 원천징수해야 하는 소득세(20%)와 지방소득세(2%)이며, 연세대학교가 받는 수수료가 아닙니다."}],
         form:"treaty", btn:"조세조약 체결국용 양식 내려받기", pay:"지급: 미화(USD)로 해외 송금하며, 포럼이 끝난 날과 서류를 모두 받은 날 중 늦은 날부터 약 한 달 이내에 받으실 수 있습니다. 비과세가 적용되면 세금은 원천징수하지 않으며, 은행 송금 수수료는 차감될 수 있습니다."},
       none: {cls:"", h:"한국과 조세조약을 체결하지 않은 국가입니다",
@@ -313,7 +316,7 @@ const T = {
   }
 };
 
-let lang = "en", countries = [], answers = [null,null,null,null,null], chosen = "";
+let lang = "en", countries = [], asOfDate = "", answers = [null,null,null,null,null], chosen = "";
 const $ = (s) => document.querySelector(s);
 
 const em = (h) => h.replace(/\*\*(.+?)\*\*/g, '<strong class="tax">$1</strong>');
@@ -342,9 +345,20 @@ async function loadCountries(){
   try{
     const res = await fetch(CONFIG.countriesCsv, {cache:"no-cache"});
     if(!res.ok) throw new Error(res.status);
-    countries = parseCSV(await res.text()).map(r=>({ko:r["국가"], en:r["영문명"], iso:r["ISO"], code:r["분류코드"]}));
-    renderSelect();
+    const rows = parseCSV(await res.text());
+    countries = rows.map(r=>({ko:r["국가"], en:r["영문명"], iso:r["ISO"], code:r["분류코드"]}));
+    // Latest 확인일 in the list (YYYY-MM-DD), shown under the country menu
+    asOfDate = rows.map(r=>(r["확인일"]||"").trim()).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop() || "";
+    renderSelect(); renderAsOf();
   }catch(e){ showLoadError(); }
+}
+
+function renderAsOf(){
+  const el=$("#asOf");
+  if(!asOfDate){ el.hidden=true; return; }
+  const [y,m,d]=asOfDate.split("-").map(Number);
+  const shown = lang==="ko" ? `${y}. ${m}. ${d}.` : new Date(Date.UTC(y,m-1,d)).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"});
+  el.textContent = T[lang].asOf.replace("{D}", shown); el.hidden=false;
 }
 
 function renderQuestions(){
@@ -429,7 +443,7 @@ function setLang(l){
   $("#contactLine").innerHTML = `${esc(T[l].contact)}　${mail()}`;
   $("#operatorLine").innerHTML = `${esc(T[l].operator)} <a href="https://igee.yonsei.ac.kr" target="_blank" rel="noopener">igee.yonsei.ac.kr</a>`;
   if(!$("#loadError").hidden) showLoadError();
-  renderQuestions(); if(countries.length) renderSelect(); update();
+  renderQuestions(); if(countries.length){ renderSelect(); renderAsOf(); } update();
 }
 
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click", ()=>setLang(b.dataset.lang)));
