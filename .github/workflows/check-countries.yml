@@ -1,0 +1,89 @@
+# Checks countries.csv every time it changes. If something is wrong, the run fails
+# and GitHub emails the person who made the change. Upload this file to the repository as
+#   .github/workflows/check-countries.yml
+name: Check countries.csv
+
+on:
+  push:
+    paths: ["countries.csv", ".github/workflows/check-countries.yml"]
+  pull_request:
+    paths: ["countries.csv"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check format and values
+        run: |
+          python3 - <<'PY'
+          import csv, io, re, sys, datetime
+
+          HEADER = ["국가","영문명","ISO","조약 여부","발효일","분류","분류코드",
+                    "면제 근거 조항","한도·비고","개정의정서","조항 출처","확인일"]
+          CODES = {"A","A2","C","B","X","N"}
+          problems = []
+
+          raw = open("countries.csv","rb").read()
+          try:
+              text = raw.decode("utf-8-sig")
+          except UnicodeDecodeError:
+              print("::error::countries.csv is not saved as UTF-8. Excel may have saved it in another encoding. "
+                    "Save it again as 'CSV UTF-8', or edit it on the GitHub website.")
+              sys.exit(1)
+
+          rows = list(csv.reader(io.StringIO(text)))
+          if not rows or rows[0] != HEADER:
+              problems.append("The first line (column names) has changed. Expected: " + ",".join(HEADER))
+          body = [r for r in rows[1:] if any(c.strip() for c in r)]
+          if len(body) < 90:
+              problems.append(f"Only {len(body)} countries found (expected about 98). Rows may have been lost.")
+
+          seen_iso, seen_en = {}, {}
+          for n, r in enumerate(body, start=2):
+              if len(r) != len(HEADER):
+                  problems.append(f"Line {n}: {len(r)} columns instead of {len(HEADER)}. "
+                                  "A cell with a comma probably lost its quotation marks.")
+                  continue
+              d = dict(zip(HEADER, r))
+              name = d["국가"] or d["영문명"] or f"line {n}"
+              code, iso = d["분류코드"], d["ISO"]
+              if code not in CODES:
+                  problems.append(f"Line {n} ({name}): 분류코드 '{code}' is not one of A, A2, C, B, X, N "
+                                  "(check for spaces or lower-case letters).")
+              if not re.fullmatch(r"[A-Z]{2}", iso):
+                  problems.append(f"Line {n} ({name}): ISO '{iso}' must be two capital letters.")
+              elif iso in seen_iso:
+                  problems.append(f"Line {n} ({name}): ISO {iso} also appears on line {seen_iso[iso]}.")
+              else:
+                  seen_iso[iso] = n
+              en = d["영문명"].strip()
+              if not en:
+                  problems.append(f"Line {n}: 영문명 is empty.")
+              elif en in seen_en:
+                  problems.append(f"Line {n}: 영문명 '{en}' also appears on line {seen_en[en]}.")
+              else:
+                  seen_en[en] = n
+              if not re.search(r"[가-힣]", d["국가"]):
+                  problems.append(f"Line {n} ({en}): 국가 has no Korean letters. The file may have been saved "
+                                  "in the wrong encoding.")
+              if code == "N" and d["조약 여부"] != "N":
+                  problems.append(f"Line {n} ({name}): 분류코드 is N (no treaty) but 조약 여부 is '{d['조약 여부']}'.")
+              if d["조약 여부"] == "N" and code != "N":
+                  problems.append(f"Line {n} ({name}): 조약 여부 is N but 분류코드 is '{code}'.")
+              try:
+                  datetime.date.fromisoformat(d["확인일"])
+              except ValueError:
+                  problems.append(f"Line {n} ({name}): 확인일 '{d['확인일']}' must be a date like 2026-12-09.")
+
+          if problems:
+              for p in problems:
+                  print("::error::" + p)
+              print(f"\n{len(problems)} problem(s) found in countries.csv.")
+              sys.exit(1)
+          print(f"countries.csv looks fine: {len(body)} countries.")
+          PY
